@@ -107,16 +107,22 @@ hl.bind("SUPER + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper-picker.sh
 hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("sh -c 'cliphist list | rofi -dmenu -p Clipboard -theme ~/.config/rofi/launchers/type-1/style-3.rasi | cliphist decode | wl-copy'"))
 hl.bind("SUPER + Tab",       hl.dsp.exec_cmd("rofi -show window -theme ~/.config/rofi/launchers/type-1/style-3.rasi"))
 
--- Music player (cliamp, Catppuccin theme in ~/.config/cliamp) as a floating window.
--- Media keys reach it over MPRIS via playerctl.
+-- Music player (cliamp, Catppuccin theme in ~/.config/cliamp) as a floating window
+-- on the special:music scratchpad. No "silent" here: with it the launch opened
+-- hidden, so SUPER+SHIFT+A looked broken and every press stacked another cliamp.
+-- SUPER+SHIFT+A runs cliamp-toggle.sh instead -- first press launches (shown, the
+-- rule is not silent), after that the key just shows/hides special:music, like
+-- dropdown.sh. Media keys reach it over MPRIS via playerctl.
 hl.window_rule({
-    name   = "cliamp-floating",
-    match  = { title = "^cliamp$" },
-    float  = true,
-    size   = "55% 60%",
-    center = true,
+    name      = "cliamp-floating",
+    match     = { title = "^cliamp$" },
+    float     = true,
+    size      = "55% 60%",
+    center    = true,
+    workspace = "special:music",
 })
-hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("ghostty --title=cliamp --window-width=111 --window-height=30 -e cliamp 'https://www.youtube.com/watch?v=or047P2NOjc&list=RDor047P2NOjc&start_radio=1'"))
+hl.bind("SUPER + ALT + A", hl.dsp.workspace.toggle_special("music"))
+hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/cliamp-toggle.sh"))
 
 -- Image viewer (Gwenview, the default for images) as a floating window.
 hl.window_rule({
