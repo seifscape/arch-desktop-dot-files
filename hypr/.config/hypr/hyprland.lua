@@ -117,7 +117,7 @@ hl.config({
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
+        resize_on_border = true,
 
         -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
         allow_tearing = false,
@@ -379,6 +379,13 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
+-- Open every window floating; SUPER + V tiles one.
+hl.window_rule({
+    name  = "float-all",
+    match = { class = ".*" },
+    float = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
@@ -403,3 +410,20 @@ local ok, err = pcall(require, "devtools")
 if not ok then
     hl.exec_cmd("notify-send -u critical 'devtools.lua failed' '" .. tostring(err):gsub("'", ""):sub(1, 200) .. "'")
 end
+
+-- Drag a window to the left or right edge to fill that half (snap.lua).
+local snap_ok, snap_err = pcall(require, "snap")
+if not snap_ok then
+    hl.exec_cmd("notify-send -u critical 'snap.lua failed' '" .. tostring(snap_err):gsub("'", ""):sub(1, 200) .. "'")
+end
+
+-- SUPER + F expands the window to fill the screen (bar stays); press again to restore.
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+
+-- Teams asks for a small window; open it larger now that windows float by default.
+hl.window_rule({
+    name   = "teams-size",
+    match  = { class = "^teams-for-linux$" },
+    size   = { 1600, 940 },
+    center = true,
+})
