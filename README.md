@@ -5,7 +5,7 @@
 **A Catppuccin Frappé desktop on Arch: Hyprland and KDE Plasma side by side, one wallpaper for both**
 
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)
-![Hyprland](https://img.shields.io/badge/Hyprland_0.56-Lua_config-58E1FF?style=flat-square&logo=hyprland&logoColor=white)
+![Hyprland](https://img.shields.io/badge/Hyprland_0.57-Lua_config-58E1FF?style=flat-square&logo=hyprland&logoColor=white)
 ![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6.7-1D99F3?style=flat-square&logo=kde&logoColor=white)
 ![Wayland](https://img.shields.io/badge/Wayland-FFBC00?style=flat-square&logo=wayland&logoColor=black)
 ![stow](https://img.shields.io/badge/Linked_by-GNU_stow-a6d189?style=flat-square)
@@ -32,10 +32,11 @@ This repo is everything that only makes sense on a desktop.
 
 | | |
 |---|---|
-| **Window manager** | [Hyprland](https://hyprland.org) 0.56 (Lua config) · [KDE Plasma](https://kde.org/plasma-desktop/) 6.7 |
-| **Bar** | [Waybar](https://github.com/Alexays/Waybar), with now playing over MPRIS |
+| **Window manager** | [Hyprland](https://hyprland.org) 0.57 (Lua config) · [KDE Plasma](https://kde.org/plasma-desktop/) 6.7 |
+| **Bar · dock** | [Waybar](https://github.com/Alexays/Waybar) twice: a top bar with now playing and a visualizer, and a bottom dock that appears on hover |
+| **Windows** | Float by default, resize by the edge, drag to a side to fill that half |
 | **Launcher · menus** | [rofi](https://github.com/davatorium/rofi) 2.0: apps, clipboard history, window switcher, power, Bluetooth, wallpaper grid |
-| **Notifications · OSD** | [dunst](https://dunst-project.org) · [SwayOSD](https://github.com/ErikReider/SwayOSD) pops up for volume, mute and brightness keys |
+| **Notifications · OSD** | [SwayNotificationCenter](https://github.com/ErikReider/SwayNotificationCenter) panel · [SwayOSD](https://github.com/ErikReider/SwayOSD) pops up for volume, mute and brightness keys |
 | **Terminal** | [Ghostty](https://ghostty.org) |
 | **Font** | JetBrains Mono Nerd Font |
 | **Lock · idle** | hyprlock (a lamp lighting a cat) · hypridle |
@@ -62,15 +63,19 @@ This repo is everything that only makes sense on a desktop.
 
 | Launcher (rofi) | Power menu |
 |---|---|
-| ![rofi app launcher: a search box over a list of apps](screenshots/rofi.png) | ![Power menu: lock, sleep, log out, reboot, shut down, with the uptime](screenshots/powermenu.png) |
+| ![rofi app launcher: a search box over a list of apps](screenshots/rofi.png) | ![Power menu: round buttons for lock, sleep, log out, reboot and shut down](screenshots/powermenu.png) |
 
 | Wallpaper picker | Music: cliamp streaming lofi |
 |---|---|
 | ![Wallpaper picker: a grid of thumbnails from the two Catppuccin wallpaper repos](screenshots/picker.png) | ![cliamp playing an internet lofi stream, with its visualizer](screenshots/cliamp.png) |
 
-| Notification (dunst) | Volume pop-up (SwayOSD) |
+| Notifications (swaync) | Volume pop-up (SwayOSD) |
 |---|---|
-| ![A dunst notification: a mauve-bordered box in the top-right corner](screenshots/notification.png) | ![SwayOSD volume pop-up: a speaker icon, a mauve bar and 60%](screenshots/osd.png) |
+| ![Notification panel with Do Not Disturb, Clear All and stacked alert cards](screenshots/notification.png) | ![SwayOSD volume pop-up: a speaker icon, a mauve bar and 60%](screenshots/osd.png) |
+
+| Dock |
+|---|
+| ![Bottom dock: a rounded bar with terminal, browser and launcher buttons](screenshots/dock.png) |
 
 | Login (SDDM) | KDE Plasma |
 |---|---|
@@ -82,7 +87,7 @@ which also checks the session and plays a lofi stream so the bar and visualizer 
 ## Install
 
 ```sh
-sudo pacman -S --needed stow hyprland hyprlock hypridle hyprpaper waybar rofi dunst \
+sudo pacman -S --needed stow hyprland hyprlock hypridle hyprpaper waybar rofi swaync jq \
     cava hyprshot hyprpicker hyprsunset swayosd cliphist wl-clipboard pavucontrol playerctl ffmpeg librsvg satty
 yay -S --needed cliamp sddm-astronaut-theme   # from the AUR
 git clone https://github.com/seifscape/arch-desktop-dot-files ~/Developer/arch-desktop-dot-files
@@ -115,10 +120,14 @@ shortcuts below. Re-running it is safe.
 | Clipboard history · window switcher | Super+Shift+V · Super+Tab | |
 | Wallpaper picker | Super+W | Meta+Shift+W (Meta+W is Overview) |
 | Close window · float/tile | Super+C · Super+V | |
+| Maximize | Super+F | |
+| Move · resize with the mouse | Super+left drag · Super+right drag or the edge | |
+| Fill half the screen | Super+drag to the left or right edge | |
+| Dock on hover, on/off | Super+B | |
 | Move window | Super+Shift+arrows | |
 | Lock | Super+L | |
 | Power menu | Super+Esc | |
-| Visualizer · music player | Super+A · Super+Shift+A | |
+| Visualizer · music player (show/hide) | Super+A · Super+Shift+A | |
 | Screenshot region · screen | Super+Print · Super+Shift+Print | |
 | Colour picker | Super+Shift+P | |
 | Annotate a screenshot (satty) | Ctrl+Shift+Print | |
@@ -140,10 +149,11 @@ The wallpaper picker sets Hyprland and Plasma at once, from either session.
 
 | Folder | Goes to | What |
 |---|---|---|
-| `hypr/` | `~/.config/hypr` | Hyprland (Lua config): `hyprwizrd.lua` holds the look and extra keys, `devtools.lua` the developer extras (window rules, layer blur, dev keys), plus hyprlock, hypridle, hyprpaper and `scripts/wallpaper-picker.sh`. `aurora.lua` is the previous look |
-| `waybar/` | `~/.config/waybar` | Top bar: workspaces, clock, now playing, then Wi-Fi, Bluetooth, CPU, volume, power |
+| `hypr/` | `~/.config/hypr` | Hyprland (Lua config): `hyprwizrd.lua` holds the look and extra keys, `devtools.lua` the developer extras (window rules, layer blur, dev keys), `snap.lua` drag-to-edge snapping, plus hyprlock, hypridle, hyprpaper and `scripts/wallpaper-picker.sh`. `aurora.lua` is the previous look |
+| `waybar/` | `~/.config/waybar` | Top bar: workspaces, clock, now playing, then visualizer, volume, Wi-Fi, Bluetooth, CPU, notifications, power. `dock.jsonc` and `scripts/dock-*.sh` are the bottom dock |
 | `rofi/` | `~/.config/rofi` | Launcher, power menu, Bluetooth menu, wallpaper grid |
-| `dunst/` | `~/.config/dunst` | Notifications |
+| `swaync/` | `~/.config/swaync` | Notification pop-ups and panel |
+| `dunst/` | not linked | The previous notification daemon, kept to switch back |
 | `swayosd/` | `~/.config/swayosd` | Volume and brightness pop-up, Frappé style |
 | `cava/` | `~/.config/cava` | Audio visualizer |
 | `cliamp/` | `~/.config/cliamp` | Terminal music player, Catppuccin theme |

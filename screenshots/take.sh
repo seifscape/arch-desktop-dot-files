@@ -74,8 +74,8 @@ cursor_msgs=$(grep -iE 'hyprcursor|xcursor' "$cursor_log" 2>/dev/null | tail -5)
 [[ -n "$cursor_msgs" ]] && { say "  Hyprland's cursor messages:"; sed 's/^/    /' <<<"$cursor_msgs" | tee -a "$LOG"; }
 
 say "Running"
-pgrep -x dunst >/dev/null || { (setsid dunst >/dev/null 2>&1 &); sleep 2; }   # notify-send hangs without it
-for p in waybar hyprpaper dunst hypridle; do
+pgrep -x swaync >/dev/null || { (setsid swaync >/dev/null 2>&1 &); sleep 2; }   # notify-send hangs without it
+for p in waybar hyprpaper swaync hypridle; do
     pgrep -x "$p" >/dev/null && ok "$p" || bad "$p is not running"
 done
 pgrep -f hyprpolkitagent >/dev/null && ok "polkit agent" || meh "no polkit agent"
@@ -87,7 +87,7 @@ say "Programs the keys launch"
 for c in rofi cava cliamp grim hyprlock hyprshot hyprpicker pavucontrol playerctl fastfetch ghostty; do
     command -v "$c" >/dev/null && ok "$c" || bad "$c is missing"
 done
-timeout 10 notify-send -a Check "Hyprland check" "dunst is working" && ok "sent a test notification (look top-right)"
+timeout 10 notify-send -a Check "Hyprland check" "swaync is working" && ok "sent a test notification (look top-right)"
 
 say "Music: cliamp playing $STREAM (workspace 9)"
 pkill -x cliamp; sleep 1
@@ -127,14 +127,20 @@ say "== Screenshots =="
 say "Starting in 3 seconds. Hands off the keyboard for about 45 seconds."
 sleep 3
 
+# Windows float by default, so the hero shot tiles its two.
+tile() { dispatch 'hl.dsp.window.float({ action = "disable" })'; sleep 0.5; }
+
 # Hero: its own Ghostty window with fastfetch, cava tiled next to it, on an empty
 # workspace. (A window titled "cava" would float, so this one is "visualizer".)
 dispatch 'hl.dsp.focus({ workspace = 6 })'
 sleep 1
 dispatch "hl.dsp.exec_cmd(\"ghostty --title=hero -e sh -c 'clear; fastfetch; exec sleep 600'\")"
 sleep 2
+tile
 dispatch 'hl.dsp.exec_cmd("ghostty --title=visualizer -e cava")'
-sleep 5
+sleep 2
+tile
+sleep 3
 shot hyprland
 pkill -x cava; pkill -f 'sleep 600'
 
@@ -145,12 +151,20 @@ menu_shot rofi      "$HOME/.config/rofi/launchers/type-1/launcher.sh"  2
 menu_shot powermenu "$HOME/.config/rofi/powermenu/type-2/powermenu.sh" 2
 menu_shot picker    "$HOME/.config/hypr/scripts/wallpaper-picker.sh"   4
 
-# A dunst notification and the SwayOSD volume pop-up, cropped (logical coordinates on the
+# The notification panel and the SwayOSD volume pop-up, cropped (logical coordinates on the
 # 4K screen at 2x). The OSD uses a custom value so the real volume doesn't change.
-notify-send -a Hyprland "Hyprland" "Catppuccin Frappé notifications, shown by dunst"
-sleep 1.5
-grim -g "1421,52 499x112" "$OUT/notification.png" 2>>"$LOG" && ok "saved notification.png" || bad "grim failed for notification.png"
-sleep 8
+# The panel is see-through, so it's shot on the empty workspace. It lists whatever has
+# arrived, so it's skipped when there are real notifications in it.
+if [[ $(swaync-client -c) == 0 ]]; then
+    notify-send -a Hyprland "Update ready" "Three packages can be upgraded."
+    notify-send -a Music "Now playing" "Catppuccin Frappé, shown by swaync"
+    sleep 10
+    swaync-client -op -sw; sleep 2
+    grim -g "1440,54 480x420" "$OUT/notification.png" 2>>"$LOG" && ok "saved notification.png" || bad "grim failed for notification.png"
+    swaync-client -cp -sw; swaync-client -C -sw
+else
+    meh "notification.png skipped: clear your notifications first"
+fi
 swayosd-client --custom-progress 0.6 --custom-progress-text "60%" --custom-icon audio-volume-high-symbolic
 sleep 0.8
 grim -g "672,806 576x154" "$OUT/osd.png" 2>>"$LOG" && ok "saved osd.png" || bad "grim failed for osd.png"

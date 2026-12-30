@@ -59,26 +59,26 @@ waybar, hyprlock and hyprpaper configs weren't kept; `aurora.lua` is.
 | File | What |
 |---|---|
 | `~/.config/hypr/hyprwizrd.lua` | **All the hyprwizrd styling**: blue → mauve borders, rounding 4, small gaps, light shadows/blur, floating btop/nmtui/pavucontrol, extra keys |
-| `~/.config/hypr/hyprland.lua` | Loads `hyprwizrd.lua` at the bottom. Launcher → rofi, notifications → dunst, starts hypridle. Terminal ghostty, Catppuccin cursor, Qt apps use Plasma colors |
+| `~/.config/hypr/hyprland.lua` | Loads `hyprwizrd.lua` at the bottom. Launcher → rofi, notifications → swaync, starts hypridle. Terminal ghostty, Catppuccin cursor, Qt apps use Plasma colors |
 | `~/.config/hypr/hyprpaper.conf` | Wallpaper: one-line cat (`misc/one_liner.png`, 1920×1080) |
 | `~/.config/hypr/hyprlock.conf` | Lock screen: hanging lamp over a cat (`misc/light.png`), password box in the light |
 | `~/.config/hypr/hypridle.conf` | Lock after 3 min, screen off after 7. No auto-suspend (box is reached over SSH) |
 | `~/.config/waybar/` | hyprwizrd top bar: Arch logo (opens launcher), workspaces, clock, tray/bluetooth/memory/network/volume/power. Battery removed; network opens nmtui |
 | `~/.config/rofi/` | Launcher (`launchers/type-1`), power menu (`powermenu/type-2`, needs the `feather` font in `~/.local/share/fonts`), Bluetooth menu |
-| `~/.config/dunst/dunstrc` | Notifications (mauve frame) |
+| `~/.config/swaync/` | Notification pop-ups and panel (bell in the bar). `dunst/` is still in the repo, no longer linked |
 | `~/.config/cava/` | Music visualizer, Catppuccin gradient teal → blue → mauve → pink (`SUPER+A`, floating). `shaders/` incl. Winamp-style spectrum, used only with cava's SDL output |
 | `~/.config/cliamp/` | Music player (`SUPER+SHIFT+A`, floating). `config.toml`: theme catppuccin, ClassicPeak visualizer, file browser in `~/Music`. `themes/catppuccin.toml` overrides the built-in theme with exact Frappé colours. Media keys work over MPRIS; the bar shows the track (mpris module, any player) |
 | `~/.config/fastfetch/` | Not in this repo: managed by chezmoi from [linux-dot-files](https://github.com/seifscape/linux-dot-files). `config.jsonc` is the Mac's boxed layout, `logo.txt` the per-machine Catppuccin Arch logo |
 
 - **Back to aurora** (partly possible): in `hyprland.lua` change `require("hyprwizrd")` to `require("aurora")`,
-  `dunst` → `mako` and the menu back to `wofi --show drun`. `aurora.lua` is in this repo, and the old `mako` and
+  `swaync` → `mako` and the menu back to `wofi --show drun`. `aurora.lua` is in this repo, and the old `mako` and
   `wofi` configs are still in `~/.config` (not tracked here). The old waybar, hyprlock and hyprpaper configs are gone;
   get them from [flickowoa/dotfiles, aurora branch](https://github.com/flickowoa/dotfiles/tree/aurora).
 - **Check the config after editing** (prints `config ok` or the exact errors):
   `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`
 - Keys: `SUPER+Q` terminal, `SUPER+R` launcher, `SUPER+E` files, `SUPER+C` close,
   `SUPER+L` lock, `SUPER+Escape` power menu, `SUPER+Print` / `SUPER+SHIFT+Print` screenshot region / screen,
-  `SUPER+SHIFT+P` colour picker, `SUPER+A` music visualizer (cava), `SUPER+SHIFT+A` music player (cliamp), `SUPER+W` wallpaper picker, `SUPER+M` exit.
+  `SUPER+SHIFT+P` colour picker, `SUPER+A` music visualizer (cava), `SUPER+SHIFT+A` show/hide music player (cliamp), `SUPER+F` maximize, `SUPER+B` dock auto-hide, `SUPER+W` wallpaper picker, `SUPER+M` exit.
 
 ## Terminal (Ghostty + shell)
 
