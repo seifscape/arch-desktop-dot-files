@@ -220,7 +220,8 @@ tooltip label {
 
 #custom-cava {
   color: #ca9ee6;
-  letter-spacing: 1px;
+  font-size: 14px;
+  letter-spacing: 2px;
 }
 
 #custom-docker {

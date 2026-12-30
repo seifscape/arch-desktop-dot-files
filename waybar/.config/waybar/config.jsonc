@@ -148,6 +148,7 @@
   "custom/cava": {
     "exec": "~/.config/waybar/scripts/cava.sh",
     "return-type": "json",
+    "restart-interval": 5,
     "hide-empty-text": true,
     "format": "{}"
   },
