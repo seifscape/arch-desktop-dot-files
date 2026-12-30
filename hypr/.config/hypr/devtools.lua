@@ -78,9 +78,9 @@ hl.window_rule({
     center = true,
 })
 
--- Brave picture-in-picture: always on top, on every workspace, bottom-right corner
+-- Browser picture-in-picture: always on top, on every workspace, bottom-right corner
 hl.window_rule({
-    name  = "brave-pip",
+    name  = "browser-pip",
     match = { title = "^(Picture in picture|Picture-in-Picture)$" },
     float = true,
     pin   = true,
@@ -95,7 +95,7 @@ hl.window_rule({
 -- float = false keeps pop-ups (like the PiP window above) out of it.
 hl.window_rule({
     name  = "browser-on-2",
-    match = { class = "^brave-browser$", float = false },
+    match = { class = "^org\\.ladybird\\.Ladybird$", float = false },
     workspace = "2 silent",
 })
 hl.window_rule({

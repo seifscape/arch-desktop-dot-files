@@ -6,7 +6,7 @@
   "exclusive": false,
   "height": 56,
   "margin-bottom": 10,
-  "modules-center": ["custom/terminal", "custom/brave", "custom/teams", "custom/launcher"],
+  "modules-center": ["custom/terminal", "custom/browser", "custom/teams", "custom/launcher"],
 
   "custom/terminal": {
     "exec": "~/.config/waybar/scripts/dock.sh status com.mitchellh.ghostty",
@@ -16,13 +16,13 @@
     "tooltip": false,
     "on-click": "~/.config/waybar/scripts/dock.sh open com.mitchellh.ghostty ghostty"
   },
-  "custom/brave": {
-    "exec": "~/.config/waybar/scripts/dock.sh status brave-browser",
+  "custom/browser": {
+    "exec": "~/.config/waybar/scripts/dock.sh status org.ladybird.Ladybird",
     "return-type": "json",
     "interval": 1,
     "format": "\uf0ac",
     "tooltip": false,
-    "on-click": "~/.config/waybar/scripts/dock.sh open brave-browser brave"
+    "on-click": "~/.config/waybar/scripts/dock.sh open org.ladybird.Ladybird ladybird"
   },
   "custom/teams": {
     "exec": "~/.config/waybar/scripts/dock.sh status teams-for-linux",

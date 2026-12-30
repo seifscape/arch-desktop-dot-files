@@ -18,7 +18,7 @@ window#waybar {
 }
 
 #custom-terminal,
-#custom-brave,
+#custom-browser,
 #custom-teams,
 #custom-launcher {
   min-width: 44px;
@@ -34,20 +34,20 @@ window#waybar {
 }
 
 #custom-terminal.running,
-#custom-brave.running,
+#custom-browser.running,
 #custom-teams.running {
   border-bottom-color: #51576d;
 }
 
 #custom-terminal.active,
-#custom-brave.active,
+#custom-browser.active,
 #custom-teams.active {
   background-color: #2c3150;
   border-bottom-color: #8caaee;
 }
 
 #custom-terminal:hover,
-#custom-brave:hover,
+#custom-browser:hover,
 #custom-teams:hover,
 #custom-launcher:hover {
   background-color: #51576d;
