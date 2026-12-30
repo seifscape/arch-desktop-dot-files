@@ -11,41 +11,87 @@
 ![stow](https://img.shields.io/badge/Linked_by-GNU_stow-a6d189?style=flat-square)
 ![Theme](https://img.shields.io/badge/Theme-Catppuccin_Frappé-ca9ee6?style=flat-square)
 
-[The rice](#the-rice) · [Screenshots](#screenshots) · [Install](#install) · [Keys](#keys) · [What's here](#whats-here) · [Credits](#credits)
+[What you get](#what-you-get) · [Screenshots](#screenshots) · [Stack](#stack) · [Install](#install) · [Keys](#keys) · [Structure](#structure) · [Credits](#credits)
 
 </div>
 
 ---
 
-![Hyprland: Waybar on top showing the track that's playing, Ghostty with fastfetch on the left and cava's gradient bars on the right](screenshots/hyprland.png)
+## What you get
 
-The desktop half of **sirius**, a Beelink SER9 MAX on a 4K screen. The look started as
-[hyprwizrd](https://github.com/hyprwizrd/hyprwizrd-dotfiles), ported to Hyprland's newer Lua
-config and stretched across Plasma too: one wallpaper picker sets both desktops, and Plasma gets
-the Mac's ⌘M, ⌘H and ⌘T habits.
+![Hyprland: Waybar on top, Ghostty with fastfetch on the left and cava's gradient bars on the right](screenshots/hyprland.png)
+
+A desktop that looks the same whichever session you log into: Catppuccin Frappé throughout, one
+wallpaper picker for Hyprland and Plasma, and windows you can float, drag and snap like on a Mac.
+This is the desktop half of **sirius**, a Beelink SER9 MAX on a 4K screen.
 
 The terminal (zsh, Ghostty, tmux, nvim, fastfetch) lives in
 [linux-dot-files](https://github.com/seifscape/linux-dot-files), shared with a Mac and a Raspberry Pi.
 This repo is everything that only makes sense on a desktop.
 
-## The rice
+---
 
-| | |
-|---|---|
-| **Window manager** | [Hyprland](https://hyprland.org) 0.57 (Lua config) · [KDE Plasma](https://kde.org/plasma-desktop/) 6.7 |
-| **Bar · dock** | [Waybar](https://github.com/Alexays/Waybar) twice: a top bar with now playing and a visualizer, and a bottom dock that appears on hover |
-| **Windows** | Float by default, resize by the edge, drag to a side to fill that half |
-| **Launcher · menus** | [rofi](https://github.com/davatorium/rofi) 2.0: apps, clipboard history, window switcher, power, Bluetooth, wallpaper grid |
-| **Notifications · OSD** | [SwayNotificationCenter](https://github.com/ErikReider/SwayNotificationCenter) panel · [SwayOSD](https://github.com/ErikReider/SwayOSD) pops up for volume, mute and brightness keys |
-| **Terminal** | [Ghostty](https://ghostty.org) |
-| **Font** | JetBrains Mono Nerd Font |
-| **Lock · idle** | hyprlock (a lamp lighting a cat) · hypridle |
-| **Login** | [sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme), same lamp and cat |
-| **Boot** | GRUB [Vimix](https://github.com/vinceliuice/grub2-themes) · Plymouth arch-mac-style |
-| **Music** | [cliamp](https://github.com/bjarneo/cliamp) (Winamp in a terminal) · [cava](https://github.com/karlstav/cava) |
-| **Plasma** | Catppuccin Frappé Mauve colours · [Klassy](https://github.com/paulmcauley/klassy) decorations · Papirus-Dark icons |
-| **Cursor** | Breeze recoloured to Catppuccin Frappé (`cursors/build-breeze-cursors.py`) |
-| **Wallpapers** | [catppuccin_walls](https://github.com/er2de2/catppuccin_walls) · [catppuccin-wallpapers](https://github.com/zhichaoh/catppuccin-wallpapers) |
+## Screenshots
+
+| Launcher (rofi) | Notifications (swaync) |
+|:---:|:---:|
+| ![rofi app launcher: a pill search box over a list of apps with icons](screenshots/rofi.png) | ![Notification panel with Do Not Disturb, Clear All and alert cards](screenshots/notification.png) |
+
+| Power menu | Volume pop-up (SwayOSD) |
+|:---:|:---:|
+| ![Power menu: round buttons for lock, sleep, log out, reboot and shut down](screenshots/powermenu.png) | ![SwayOSD volume pop-up: a speaker icon, a mauve bar and 60%](screenshots/osd.png) |
+
+<p align="center">
+  <img src="screenshots/dock.png" width="520" alt="Bottom dock: a rounded bar with terminal, browser and launcher buttons">
+  <br><sub>The dock appears when the pointer reaches the bottom edge</sub>
+</p>
+
+| Wallpaper picker | Music: cliamp streaming lofi |
+|:---:|:---:|
+| ![Wallpaper picker: a grid of thumbnails from the two Catppuccin wallpaper repos](screenshots/picker.png) | ![cliamp playing an internet lofi stream, with its visualizer](screenshots/cliamp.png) |
+
+| Login (SDDM) | KDE Plasma |
+|:---:|:---:|
+| ![SDDM login screen: a hanging lamp lights a cat](screenshots/sddm.png) | ![Plasma desktop with the light-blue Arch logo wallpaper on near-black and a slim bottom panel](screenshots/plasma.png) |
+
+Every shot except the login screen and Plasma is Hyprland.
+[`screenshots/take.sh`](screenshots/take.sh) checks the session and takes most of them.
+
+---
+
+## Stack
+
+### Desktop
+
+| Component | Tool |
+|-----------|------|
+| Window manager | [Hyprland](https://hyprland.org) 0.57 (Lua config) · [KDE Plasma](https://kde.org/plasma-desktop/) 6.7 |
+| Bar and dock | [Waybar](https://github.com/Alexays/Waybar), twice |
+| Launcher and menus | [rofi](https://github.com/davatorium/rofi) 2.0 |
+| Notifications | [SwayNotificationCenter](https://github.com/ErikReider/SwayNotificationCenter) |
+| Volume and brightness | [SwayOSD](https://github.com/ErikReider/SwayOSD) |
+| Lock and idle | hyprlock · hypridle |
+
+### Apps
+
+| Component | Tool |
+|-----------|------|
+| Terminal | [Ghostty](https://ghostty.org) |
+| Browser | [Ladybird](https://ladybird.org) |
+| Music | [cliamp](https://github.com/bjarneo/cliamp) (Winamp in a terminal) |
+| Visualizer | [cava](https://github.com/karlstav/cava) |
+
+### Look
+
+| Component | Choice |
+|-----------|--------|
+| Theme | [Catppuccin Frappé](https://catppuccin.com) |
+| Font | JetBrains Mono Nerd Font |
+| Login | [sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme), lamp and cat |
+| Boot | GRUB [Vimix](https://github.com/vinceliuice/grub2-themes) · Plymouth arch-mac-style |
+| Plasma | Frappé Mauve colours · [Klassy](https://github.com/paulmcauley/klassy) decorations · Papirus-Dark icons |
+| Cursor | Breeze recoloured to Frappé (`cursors/build-breeze-cursors.py`) |
+| Wallpapers | [catppuccin_walls](https://github.com/er2de2/catppuccin_walls) · [catppuccin-wallpapers](https://github.com/zhichaoh/catppuccin-wallpapers) |
 
 **Palette**: [Catppuccin Frappé](https://catppuccin.com/palette), accent mauve
 
@@ -59,37 +105,14 @@ This repo is everything that only makes sense on a desktop.
 ![green](https://img.shields.io/badge/green-a6d189-a6d189?style=for-the-badge&labelColor=303446)
 ![peach](https://img.shields.io/badge/peach-ef9f76-ef9f76?style=for-the-badge&labelColor=303446)
 
-## Screenshots
-
-| Launcher (rofi) | Power menu |
-|---|---|
-| ![rofi app launcher: a search box over a list of apps](screenshots/rofi.png) | ![Power menu: round buttons for lock, sleep, log out, reboot and shut down](screenshots/powermenu.png) |
-
-| Wallpaper picker | Music: cliamp streaming lofi |
-|---|---|
-| ![Wallpaper picker: a grid of thumbnails from the two Catppuccin wallpaper repos](screenshots/picker.png) | ![cliamp playing an internet lofi stream, with its visualizer](screenshots/cliamp.png) |
-
-| Notifications (swaync) | Volume pop-up (SwayOSD) |
-|---|---|
-| ![Notification panel with Do Not Disturb, Clear All and stacked alert cards](screenshots/notification.png) | ![SwayOSD volume pop-up: a speaker icon, a mauve bar and 60%](screenshots/osd.png) |
-
-| Dock |
-|---|
-| ![Bottom dock: a rounded bar with terminal, browser and launcher buttons](screenshots/dock.png) |
-
-| Login (SDDM) | KDE Plasma |
-|---|---|
-| ![SDDM login screen: a hanging lamp lights a cat](screenshots/sddm.png) | ![Plasma desktop with the light-blue Arch logo wallpaper on near-black and a slim bottom panel](screenshots/plasma.png) |
-
-The hero and every shot except the login screen and Plasma are Hyprland, taken by [`screenshots/take.sh`](screenshots/take.sh),
-which also checks the session and plays a lofi stream so the bar and visualizer have something to show.
+---
 
 ## Install
 
 ```sh
 sudo pacman -S --needed stow hyprland hyprlock hypridle hyprpaper waybar rofi swaync jq \
     cava hyprshot hyprpicker hyprsunset swayosd cliphist wl-clipboard pavucontrol playerctl ffmpeg librsvg satty
-yay -S --needed cliamp sddm-astronaut-theme   # from the AUR
+yay -S --needed cliamp ladybird-bin sddm-astronaut-theme   # from the AUR
 git clone https://github.com/seifscape/arch-desktop-dot-files ~/Developer/arch-desktop-dot-files
 ~/Developer/arch-desktop-dot-files/install.sh
 ```
@@ -142,29 +165,34 @@ shortcuts below. Re-running it is safe.
 
 The wallpaper picker sets Hyprland and Plasma at once, from either session.
 
-## What's here
+---
 
-<details>
-<summary>Folders and where they go</summary>
+## Structure
 
-| Folder | Goes to | What |
-|---|---|---|
-| `hypr/` | `~/.config/hypr` | Hyprland (Lua config): `hyprwizrd.lua` holds the look and extra keys, `devtools.lua` the developer extras (window rules, layer blur, dev keys), `snap.lua` drag-to-edge snapping, plus hyprlock, hypridle, hyprpaper and `scripts/wallpaper-picker.sh`. `aurora.lua` is the previous look |
-| `waybar/` | `~/.config/waybar` | Top bar: workspaces, clock, now playing, then visualizer, volume, Wi-Fi, Bluetooth, CPU, notifications, power. `dock.jsonc` and `scripts/dock-*.sh` are the bottom dock |
-| `rofi/` | `~/.config/rofi` | Launcher, power menu, Bluetooth menu, wallpaper grid |
-| `swaync/` | `~/.config/swaync` | Notification pop-ups and panel |
-| `dunst/` | not linked | The previous notification daemon, kept to switch back |
-| `swayosd/` | `~/.config/swayosd` | Volume and brightness pop-up, Frappé style |
-| `cava/` | `~/.config/cava` | Audio visualizer |
-| `cliamp/` | `~/.config/cliamp` | Terminal music player, Catppuccin theme |
-| `kde/` | `~/.local/share` | The hide-app KWin script (Meta+H) and the wallpaper-picker launcher |
-| `fonts/` | `~/.local/share/fonts` | Feather icon font for the power menu |
-| `sddm/` | `/usr/share/sddm`, `/etc/sddm.conf.d` | Login screen styles, cursor config, install and check scripts |
-| `boot/` | `/usr/share/plymouth` | Boot splash installer |
-| `cursors/` | `~/.local/share/icons` | Builds the Catppuccin-coloured Breeze cursors |
-| `docs/` | | The full notes: [`DESKTOP-THEME.md`](docs/DESKTOP-THEME.md) and [`BOOT-SETUP.md`](docs/BOOT-SETUP.md) |
+```
+arch-desktop-dot-files/
+├── install.sh        # stows symlinks into ~/ (safe to re-run)
+├── wallpapers.sh     # clones the wallpaper collections
+├── hypr/             # Hyprland in Lua, hyprlock, hypridle, hyprpaper, scripts
+├── waybar/           # top bar, bottom dock and their scripts
+├── rofi/             # launcher, power menu, Bluetooth menu, wallpaper grid
+├── swaync/           # notification pop-ups and panel
+├── swayosd/          # volume and brightness pop-up
+├── cava/             # audio visualizer
+├── cliamp/           # terminal music player
+├── kde/              # hide-app KWin script, wallpaper-picker launcher
+├── fonts/            # Feather icons for the power menu
+├── sddm/             # login screen styles, install and check scripts
+├── boot/             # Plymouth installer
+├── cursors/          # builds the Frappé Breeze cursors
+├── dunst/            # previous notification daemon, not linked
+├── screenshots/      # the images above and take.sh
+└── docs/             # DESKTOP-THEME.md, BOOT-SETUP.md
+```
 
-</details>
+Full notes: [`DESKTOP-THEME.md`](docs/DESKTOP-THEME.md) · [`BOOT-SETUP.md`](docs/BOOT-SETUP.md)
+
+---
 
 ## Credits
 

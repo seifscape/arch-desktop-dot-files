@@ -37,13 +37,13 @@ float_term() {   # float_term <title> <cols> <rows> <command...>
     local title=$1 cols=$2 rows=$3; shift 3
     dispatch "hl.dsp.exec_cmd(\"ghostty --title=$title --window-width=$cols --window-height=$rows -e $*\")"
 }
-shot() { if grim "$OUT/$1.png" 2>>"$LOG"; then ok "saved $1.png"; else bad "grim failed for $1.png"; fi; }
+shot() { if grim "${@:2}" "$OUT/$1.png" 2>>"$LOG"; then ok "saved $1.png"; else bad "grim failed for $1.png"; fi; }
 # Closing rofi without choosing anything makes the menu scripts do nothing.
 menu_shot() {   # menu_shot <name> <command> <seconds to wait>
     "$2" >/dev/null 2>&1 &
     sleep "$3"
     pgrep -x rofi >/dev/null && ok "$1 opened" || bad "$1 did not open"
-    shot "$1"
+    shot "$1" "${@:4}"
     pkill -x rofi
     sleep 1
 }
@@ -147,7 +147,7 @@ pkill -x cava; pkill -f 'sleep 600'
 # Menus on an empty workspace, so only the wallpaper is behind them.
 dispatch 'hl.dsp.focus({ workspace = 7 })'
 sleep 1
-menu_shot rofi      "$HOME/.config/rofi/launchers/type-1/launcher.sh"  2
+menu_shot rofi      "$HOME/.config/rofi/launchers/type-1/launcher.sh"  2 -g "700,335 520x455"   # just the card
 menu_shot powermenu "$HOME/.config/rofi/powermenu/type-2/powermenu.sh" 2
 menu_shot picker    "$HOME/.config/hypr/scripts/wallpaper-picker.sh"   4
 
