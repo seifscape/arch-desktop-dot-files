@@ -1,8 +1,6 @@
 <div align="center">
 
-# arch desktop dot files
-
-**A Catppuccin Frappé desktop on Arch: Hyprland and KDE Plasma side by side, one wallpaper for both**
+<img src="screenshots/hero.svg" width="100%" alt="arch-desktop-dot-files: Hyprland and KDE Plasma on Arch, one look and one wallpaper for both">
 
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland_0.57-Lua_config-58E1FF?style=flat-square&logo=hyprland&logoColor=white)
