@@ -56,7 +56,7 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("ksecretd")
    hl.exec_cmd("systemctl --user start hyprpolkitagent")
    hl.exec_cmd(terminal)
-   hl.exec_cmd("dunst")
+   hl.exec_cmd("swaync")
    hl.exec_cmd("hypridle")
    hl.exec_cmd("swayosd-server")   -- on-screen display for volume/brightness keys
    hl.exec_cmd("hyprsunset")   -- night tint, times in hyprsunset.conf
@@ -427,3 +427,7 @@ hl.window_rule({
     size   = { 1600, 940 },
     center = true,
 })
+
+-- Bottom dock: appears on hover at the bottom edge. SUPER + B turns that off and on.
+hl.on("hyprland.start", function() hl.exec_cmd("~/.config/waybar/scripts/dock-autohide.sh") end)
+hl.bind("SUPER + B", hl.dsp.exec_cmd("~/.config/waybar/scripts/dock-toggle.sh"))

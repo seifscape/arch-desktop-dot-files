@@ -1,0 +1,67 @@
+/* Matches style.css: dark navy pill, Catppuccin Frappé colours. */
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 26px;
+}
+
+window#waybar {
+  background-color: transparent;
+}
+
+.modules-center {
+  padding: 4px 10px;
+  background-color: rgba(24, 27, 44, 0.8);
+  border-radius: 999px;
+}
+
+#custom-terminal,
+#custom-brave,
+#custom-teams,
+#custom-launcher {
+  min-width: 44px;
+  margin: 0 3px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border-bottom: 2px solid transparent;
+  color: #babbf1;
+}
+
+#custom-launcher {
+  color: #8caaee;
+}
+
+#custom-terminal.running,
+#custom-brave.running,
+#custom-teams.running {
+  border-bottom-color: #51576d;
+}
+
+#custom-terminal.active,
+#custom-brave.active,
+#custom-teams.active {
+  background-color: #2c3150;
+  border-bottom-color: #8caaee;
+}
+
+#custom-terminal:hover,
+#custom-brave:hover,
+#custom-teams:hover,
+#custom-launcher:hover {
+  background-color: #51576d;
+}
+
+/* Ghostty's own icon instead of a glyph; a large source image stays sharp at 200%. */
+#custom-terminal {
+  background-image: url("../../.local/share/icons/ghostty-catppuccin-macchiato-large.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 34px 34px;
+}
+
+/* The glyph is wider than its cell; the Propo font measures its real width so it centres. */
+#custom-teams {
+  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+}

@@ -1,0 +1,171 @@
+/* Matches the Waybar, dock and power menu: navy panel, round cards, Catppuccin Frappé. */
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  color: #c6d0f5;
+}
+
+.control-center {
+  background: rgba(24, 27, 44, 0.85);
+  border: none;
+  border-radius: 24px;
+  padding: 16px;
+}
+
+/* One flat card per alert: no inner box, outline or shadow. */
+:root {
+  --notification-shadow: none;
+  --noti-border-color: transparent;
+}
+
+.notification-row,
+.notification-row:focus,
+.notification-group:focus {
+  background: transparent;
+  outline: none;
+}
+
+.notification-row .notification-background {
+  padding: 4px 0;
+}
+
+.notification-row .notification-background .notification {
+  background: #2c3150;
+  border: none;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.floating-notifications .notification-row .notification-background {
+  padding: 4px 8px;
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background: rgba(24, 27, 44, 0.92);
+  border: 1px solid rgba(202, 158, 230, 0.6);
+}
+
+.notification-row .notification-background .notification.critical {
+  border: 1px solid #e78284;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.notification-row .notification-background .notification .notification-default-action:hover {
+  background: #363c5e;
+}
+
+.notification-content .image {
+  -gtk-icon-size: 40px;
+  margin: 0 12px 0 0;
+}
+
+.notification-content .text-box .summary {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.notification-content .text-box .body {
+  font-size: 13px;
+  color: #b5bfe2;
+}
+
+.notification-content .text-box .time {
+  font-size: 11px;
+  font-weight: 400;
+  color: #838ba7;
+  margin-right: 26px;
+}
+
+.close-button {
+  background: transparent;
+  min-width: 22px;
+  min-height: 22px;
+  margin: 10px 10px 0 0;
+}
+
+.close-button:hover {
+  background: #51576d;
+}
+
+.widget-title > label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.widget-title > button {
+  background: #2c3150;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+
+.widget-title > button:hover {
+  background: #51576d;
+}
+
+.widget-dnd > switch {
+  background: #2c3150;
+  border: none;
+  border-radius: 999px;
+}
+
+.widget-dnd > switch:checked {
+  background: #8caaee;
+}
+
+.widget-dnd > switch slider {
+  background: #c6d0f5;
+  border-radius: 999px;
+}
+
+.widget-title,
+.widget-dnd {
+  margin: 4px 0 8px;
+}
+
+/* Stacked alerts: the front card gets a lavender edge, the ones behind are darker so the
+   stack reads as layers instead of a stray sliver. */
+.notification-group.collapsed.not-expanded {
+  opacity: 1;
+}
+
+.control-center .notification-group.collapsed .notification-row .notification {
+  background-color: #222741;
+  border: 1px solid rgba(186, 187, 241, 0.18);
+}
+
+.control-center .notification-group.collapsed .notification-row:last-child .notification {
+  background-color: #2c3150;
+  border: 1px solid rgba(186, 187, 241, 0.35);
+}
+
+.control-center .notification-group.collapsed:hover .notification-row:last-child .notification {
+  background-color: #363c5e;
+  border-color: #babbf1;
+}
+
+.notification-group .notification-group-headers,
+.notification-group .notification-group-buttons {
+  margin: 0 6px 6px;
+}
+
+.notification-group .notification-group-header {
+  font-size: 13px;
+  font-weight: 700;
+  color: #babbf1;
+}
+
+.notification-group .notification-group-buttons button {
+  background: #2c3150;
+  border: none;
+  border-radius: 999px;
+}
+
+.notification-group .notification-group-buttons button:hover {
+  background: #51576d;
+}

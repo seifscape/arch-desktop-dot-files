@@ -1,0 +1,40 @@
+// Bottom dock: a second Waybar, started and stopped by scripts/dock-autohide.sh. Buttons switch to the app or start it.
+{
+  "name": "dock",
+  "layer": "overlay",
+  "position": "bottom",
+  "exclusive": false,
+  "height": 56,
+  "margin-bottom": 10,
+  "modules-center": ["custom/terminal", "custom/brave", "custom/teams", "custom/launcher"],
+
+  "custom/terminal": {
+    "exec": "~/.config/waybar/scripts/dock.sh status com.mitchellh.ghostty",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/dock.sh open com.mitchellh.ghostty ghostty"
+  },
+  "custom/brave": {
+    "exec": "~/.config/waybar/scripts/dock.sh status brave-browser",
+    "return-type": "json",
+    "interval": 1,
+    "format": "\uf0ac",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/dock.sh open brave-browser brave"
+  },
+  "custom/teams": {
+    "exec": "~/.config/waybar/scripts/dock.sh status teams-for-linux",
+    "return-type": "json",
+    "interval": 1,
+    "format": "\udb80\udebb",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/dock.sh open teams-for-linux /opt/teams-for-linux/teams-for-linux"
+  },
+  "custom/launcher": {
+    "format": "\uf303",
+    "tooltip": false,
+    "on-click": "~/.config/rofi/launchers/type-1/launcher.sh"
+  }
+}
