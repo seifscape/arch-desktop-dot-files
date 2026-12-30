@@ -2,12 +2,13 @@
 
 <img src="screenshots/hero.svg" width="100%" alt="arch-desktop-dot-files: Hyprland and KDE Plasma on Arch, one look and one wallpaper for both">
 
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)
-![Hyprland](https://img.shields.io/badge/Hyprland_0.57-Lua_config-58E1FF?style=flat-square&logo=hyprland&logoColor=white)
-![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-6.7-1D99F3?style=flat-square&logo=kde&logoColor=white)
-![Wayland](https://img.shields.io/badge/Wayland-FFBC00?style=flat-square&logo=wayland&logoColor=black)
-![stow](https://img.shields.io/badge/Linked_by-GNU_stow-a6d189?style=flat-square)
-![Theme](https://img.shields.io/badge/Theme-Catppuccin_Frappé-ca9ee6?style=flat-square)
+<img alt="OS: Arch Linux" src="https://img.shields.io/badge/OS-Arch_Linux-8caaee?style=flat-square&labelColor=303446&logo=archlinux&logoColor=8caaee">
+<img alt="Hyprland 0.57, Lua config" src="https://img.shields.io/badge/Hyprland-0.57_Lua-81c8be?style=flat-square&labelColor=303446&logo=hyprland&logoColor=81c8be">
+<img alt="KDE Plasma 6.7" src="https://img.shields.io/badge/KDE_Plasma-6.7-85c1dc?style=flat-square&labelColor=303446&logo=kde&logoColor=85c1dc">
+<img alt="Linked by GNU stow" src="https://img.shields.io/badge/Linked_by-GNU_stow-a6d189?style=flat-square&labelColor=303446">
+<img alt="Theme: Catppuccin Frappé" src="https://img.shields.io/badge/Theme-Catppuccin_Frapp%C3%A9-ca9ee6?style=flat-square&labelColor=303446">
+
+<br>
 
 [What you get](#what-you-get) · [Screenshots](#screenshots) · [Stack](#stack) · [Install](#install) · [Keys](#keys) · [Structure](#structure) · [Credits](#credits)
 
